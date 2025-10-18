@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Limited Edition (LE) – Scarcity‑Backed Solana Token</title>
+  <meta name="description" content="Limited Edition (LE) is a scarcity‑themed Solana token with a fixed supply and a small, curated community. Not financial advice." />
+  <meta property="og:title" content="Limited Edition (LE) – Scarcity‑Backed Solana Token" />
+  <meta property="og:description" content="A capped‑supply Solana token focused on preservation and access control for a small community of holders. Not financial advice." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://xxx.io" />
+  <meta property="og:image" content="https://xxx.io/og-image.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0a0b0f;
+      --card: #11131a;
+      --muted: #a9b1c3;
+      --text: #e7eaf3;
+      --accent: #9ef0ff; /* ice blue */
+      --accent-2: #7a5cff; /* violet */
+      --accent-3: #00ffa3; /* neon green */
+      --ring: rgba(158, 240, 255, .35);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      background: radial-gradient(1200px 800px at 10% -10%, rgba(122,92,255,.15), transparent 60%) ,
+                  radial-gradient(1000px 700px at 110% 10%, rgba(0,255,163,.10), transparent 60%),
+                  radial-gradient(800px 600px at 50% 110%, rgba(158,240,255,.10), transparent 60%),
+                  var(--bg);
+      color: var(--text);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 1120px; padding: 0 20px; margin: 0 auto; }
+    .nav { display:flex; align-items:center; justify-content:space-between; padding: 18px 0; position: sticky; top: 0; backdrop-filter: blur(10px); background: linear-gradient( to bottom, rgba(10,11,15,.7), rgba(10,11,15,.25)); border-bottom: 1px solid rgba(255,255,255,.06); }
+    .logo { display:flex; align-items:center; gap:12px; font-weight:700; letter-spacing:.2px; }
+    .logo svg { width: 36px; height: 36px; filter: drop-shadow(0 4px 18px rgba(0,255,163,.35)); }
+    .tag { font-size:12px; padding:6px 10px; border:1px solid rgba(255,255,255,.12); border-radius:999px; color:var(--muted); }
+    .btn { display:inline-flex; align-items:center; gap:10px; padding:12px 16px; border-radius:12px; border:1px solid rgba(255,255,255,.12); background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.01)); color: var(--text); font-weight:600; transition:.2s ease; }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,0,0,.35), 0 0 0 6px var(--ring); }
+    .btn.primary { border-color: rgba(0,255,163,.4); background: linear-gradient(180deg, rgba(0,255,163,.18), rgba(122,92,255,.12)); }
+    .hero { padding: 64px 0 40px; display:grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+    .hero h1 { font-size: clamp(32px, 4vw, 54px); line-height:1.05; margin: 0 0 16px; letter-spacing:-.4px; }
+    .hero p { color: var(--muted); font-size: 18px; margin: 0 0 24px; }
+    .pillset { display:flex; flex-wrap: wrap; gap: 10px; margin: 18px 0 26px; }
+    .pill { font-size: 12px; padding: 8px 12px; border-radius:999px; border:1px dashed rgba(255,255,255,.15); color: var(--muted); }
+    .card { background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.02)); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 20px; }
+    .grid-3 { display:grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .section { padding: 40px 0; }
+    .kpis { display:grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 24px; }
+    .kpi { padding: 18px; border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.015)); border: 1px solid rgba(255,255,255,.10); }
+    .kpi h3 { margin: 0; font-size: 28px; }
+    .kpi p { margin: 6px 0 0; color: var(--muted); font-size: 12px; letter-spacing:.2px; }
+    .cols { display:grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .faq dt { font-weight:700; margin-top: 18px; }
+    .faq dd { margin: 6px 0 12px 0; color: var(--muted); }
+    .footer { padding: 30px 0 60px; color: var(--muted); font-size: 14px; border-top: 1px solid rgba(255,255,255,.08); margin-top: 40px; }
+    .badge { display:inline-flex; align-items:center; gap:8px; padding:8px 12px; border-radius:999px; background: rgba(0,255,163,.12); border:1px solid rgba(0,255,163,.35); color: #b7ffe5; font-size:12px; font-weight:600; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    .notice { font-size: 12px; color: #b9c0cf; opacity: .9; }
+    @media (max-width: 960px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .kpis { grid-template-columns: 1fr 1fr; }
+      .cols { grid-template-columns: 1fr; }
+    }
+  </style>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g1' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2300ffa3'/%3E%3Cstop offset='100%25' stop-color='%237a5cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='none' stroke='url(%23g1)' stroke-width='3'/%3E%3Cg fill='none' stroke='url(%23g1)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 44 V20 H32'/%3E%3Cpath d='M34 20 H46 V28 H36 V36 H46 V44 H34'/%3E%3C/g%3E%3C/svg%3E" />
+</head>
+<body>
+  <!-- Live Mint Banner (toggle .hidden to show/hide) -->
+  <div id="live-banner" class="hidden" style="position:sticky; top:0; z-index:50; background:linear-gradient(90deg, rgba(0,255,163,.18), rgba(122,92,255,.18)); border-bottom:1px solid rgba(255,255,255,.2);">
+    <div class="container" style="display:flex; gap:12px; align-items:center; justify-content:space-between; padding:10px 0; flex-wrap:wrap;">
+      <div style="display:flex; align-items:center; gap:10px;">
+        <span class="badge" style="background:rgba(0,255,163,.18)">MINT IS LIVE</span>
+        <code class="mono" id="mint-address" style="font-size:12px;">So1aNaM1ntAddre55Goe5HereXXXXXXXXXXXXX</code>
+        <button class="btn" id="copy-mint">Copy</button>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <a class="btn primary" id="btn-jup" href="#" target="_blank" rel="noopener">Trade on Jupiter</a>
+        <a class="btn" id="btn-ray" href="#" target="_blank" rel="noopener">Trade on Raydium</a>
+      </div>
+    </div>
+  </div>
+  <!-- Inline SVG LOGO: "LE" Monogram in a coin ring -->
+  <svg style="position: absolute; width:0; height:0; overflow:hidden" aria-hidden="true" focusable="false">
+    <symbol id="le-logo" viewBox="0 0 64 64">
+      <defs>
+        <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#00ffa3" />
+          <stop offset="100%" stop-color="#7a5cff" />
+        </linearGradient>
+      </defs>
+      <circle cx="32" cy="32" r="30" fill="none" stroke="url(#g1)" stroke-width="3" />
+      <g fill="none" stroke="url(#g1)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M18 44 V20 H32" /> <!-- L -->
+        <path d="M34 20 H46 V28 H36 V36 H46 V44 H34"/> <!-- E -->
+      </g>
+    </symbol>
+  </svg>
+
+  <header class="nav">
+    <div class="container">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:20px;">
+        <div class="logo">
+          <svg aria-label="Limited Edition logo"><use href="#le-logo"/></svg>
+          <span>Limited Edition</span>
+          <span class="tag">LE • Solana</span>
+        </div>
+        <nav style="display:flex; align-items:center; gap:10px;">
+          <a class="btn" href="#tokenomics">Tokenomics</a>
+          <a class="btn" href="#how">How to Hold</a>
+          <a class="btn primary" href="#get">Get LE</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div>
+        <div class="badge">Scarcity • Fixed Supply • Community Access</div>
+        <h1>Limited Edition (LE)
+          <br><span style="background: linear-gradient(90deg, var(--accent-3), var(--accent-2)); -webkit-background-clip:text; background-clip:text; color: transparent;">A token about staying scarce</span>
+        </h1>
+        <p>LE is a capped‑supply token on Solana designed for a small, curation‑minded holder base. It emphasizes <strong>preservation, access,</strong> and <strong>simplicity</strong> over speculation. No promises, no yields—just a scarce asset and a small circle.</p>
+        <div class="pillset">
+          <div class="pill">Fixed Supply</div>
+          <div class="pill">No Emissions</div>
+          <div class="pill">No Team Dump</div>
+          <div class="pill">Freeze + Revoke</div>
+          <div class="pill">Open‑source Mint</div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a class="btn primary" href="#get">Mint / Acquire</a>
+          <a class="btn" href="#docs">Read the Litepaper</a>
+          <a class="btn" href="#verify">Verify Contract</a>
+        </div>
+        <div style="margin-top:14px;" class="notice">Nothing here is financial advice. LE is a utility/collector token concept. Value can go up or down.</div>
+      </div>
+      <div>
+        <div class="card">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <svg style="width:52px; height:52px"><use href="#le-logo"/></svg>
+            <div>
+              <div style="font-weight:700; font-size:18px;">Launch Capsule</div>
+              <div class="notice">Transparent, minimal, verifiable setup</div>
+            </div>
+          </div>
+          <div class="kpis">
+            <div class="kpi">
+              <h3 class="mono" id="supply">1,000,000</h3>
+              <p>Total Supply (LE)</p>
+            </div>
+            <div class="kpi">
+              <h3 class="mono">0%</h3>
+              <p>Team Allocation</p>
+            </div>
+            <div class="kpi">
+              <h3 class="mono">0%</h3>
+              <p>Emissions</p>
+            </div>
+            <div class="kpi">
+              <h3 class="mono">100%</h3>
+              <p>In Circulation @ Launch</p>
+            </div>
+          </div>
+          <div style="margin-top:16px;" class="notice">Parameters are placeholders. Replace with the final mint address, supply, and links once deployed.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tokenomics" class="section container">
+      <h2 style="margin:0 0 10px; font-size:28px;">Tokenomics</h2>
+      <p class="notice">Designed to be simple and hard to tamper with after launch.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Fixed Supply</h3>
+          <p>Immutable cap (e.g., <span class="mono">1,000,000 LE</span>). No future minting. Mint authority burned and freeze authority revoked after distribution and metadata finalization.</p>
+        </div>
+        <div class="card">
+          <h3>Fair Distribution</h3>
+          <p>100% to the public liquidity pool and/or a short, capped fair‑mint. No presale, no team or VC allocation. Community multisig controls listings and infra only.</p>
+        </div>
+        <div class="card">
+          <h3>Fees</h3>
+          <p>No embedded transfer tax. Standard DEX/trade fees only. Optional small treasury from initial mint to cover infra, managed by on‑chain multisig.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section container">
+      <h2 style="margin:0 0 10px; font-size:28px;">How to hold LE</h2>
+      <div class="cols">
+        <div class="card">
+          <h3>1) Create/Use a Solana wallet</h3>
+          <p>Phantom, Backpack, Solflare, etc. Store your seed phrase offline. Enable RPC rate limiting protection if available.</p>
+          <h3>2) Acquire LE</h3>
+          <p>Once launched, use the official link below. Verify the mint address from multiple sources before swapping.</p>
+          <div style="margin-top:10px">
+            <a class="btn primary" id="get" href="#">Official Link (coming soon)</a>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Mint Safety & Settings</h3>
+          <ul>
+            <li>Burn <strong>mint authority</strong> after distribution.</li>
+            <li>Revoke <strong>freeze authority</strong> after metadata verified.</li>
+            <li>Lock LP or use reputable AMM with time‑lock.</li>
+            <li>Publish <span class="mono">mint</span>, <span class="mono">metadata</span>, and <span class="mono">update‑auth</span> TXs.</li>
+          </ul>
+          <p class="notice">Scarcity theme ≠ price guarantee. Markets are volatile.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="docs" class="section container">
+      <h2 style="margin:0 0 10px; font-size:28px;">Litepaper (concise)</h2>
+      <div class="card">
+        <h3>Idea</h3>
+        <p>LE explores the social value of scarcity. With a truly fixed cap and no emissions, the set of holders tends to stay small and curated. Access—rather than yield—is the core utility. Community‑gated channels, holder‑only dashboards, and occasional allowlists embody this.</p>
+        <h3>Mechanics</h3>
+        <ul>
+          <li><strong>Supply:</strong> Fixed, announced at launch. No burn/mint mechanics coded post‑launch.</li>
+          <li><strong>Distribution:</strong> One‑time fair release. Team gets none.</li>
+          <li><strong>Governance:</strong> Lightweight: a 3‑of‑5 community multisig for infra domains, website, and docs. No treasury unless approved by holders.</li>
+        </ul>
+        <h3>What LE is NOT</h3>
+        <ul>
+          <li>Not a bank, not a security, not a guarantee of preservation of value.</li>
+          <li>No automatic profits, yields, or redemptions.</li>
+        </ul>
+        <p class="notice">Always do your own research. Participation is optional and at your own risk.</p>
+      </div>
+    </section>
+
+    <section class="section container">
+      <h2 style="margin:0 0 10px; font-size:28px;">Brand Assets</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>LE Mark (SVG)</h3>
+          <p>Right‑click → Save as…</p>
+          <svg width="160" height="160" viewBox="0 0 64 64"><use href="#le-logo"/></svg>
+          <details style="margin-top:10px">
+            <summary>Copy SVG code</summary>
+<pre class="mono" style="white-space:pre-wrap; font-size:12px; background:#0c0e14; padding:12px; border-radius:12px; border:1px solid rgba(255,255,255,.08);">&lt;svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'&gt;
+  &lt;defs&gt;
+    &lt;linearGradient id='g1' x1='0' y1='0' x2='1' y2='1'&gt;
+      &lt;stop offset='0%' stop-color='#00ffa3'/&gt;
+      &lt;stop offset='100%' stop-color='#7a5cff'/&gt;
+    &lt;/linearGradient&gt;
+  &lt;/defs&gt;
+  &lt;circle cx='32' cy='32' r='30' fill='none' stroke='url(#g1)' stroke-width='3'/&gt;
+  &lt;g fill='none' stroke='url(#g1)' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'&gt;
+    &lt;path d='M18 44 V20 H32'/&gt;
+    &lt;path d='M34 20 H46 V28 H36 V36 H46 V44 H34'/&gt;
+  &lt;/g&gt;
+&lt;/svg&gt;</pre>
+          </details>
+        </div>
+        <div class="card">
+          <h3>Logotype</h3>
+          <p>Clean wordmark for headers.</p>
+          <div style="font-weight:800; font-size:28px; letter-spacing:.2px;">LIMITED<span style="opacity:.75"> EDITION</span></div>
+        </div>
+        <div class="card">
+          <h3>Palette</h3>
+          <p class="notice mono">#0A0B0F · #11131A · #E7EAF3 · #A9B1C3 · #00FFA3 · #7A5CFF · #9EF0FF</p>
+        </div>
+      </div>
+    </section>
+
+      <section id="verify" class="section container">
+      <h2 style="margin:0 0 10px; font-size:28px;">Verify the Official Contract</h2>
+      <div class="card">
+        <p>Always verify you are interacting with the correct contract. Cross‑check these two sources and the announcement post:</p>
+        <ol>
+          <li><span class="mono">Mint Address:</span> <code class="mono" id="mint-address-secondary">So1aNaM1ntAddre55Goe5HereXXXXXXXXXXXXX</code> <button class="btn" id="copy-mint-2">Copy</button></li>
+          <li><span class="mono">Update Authority Burn TX:</span> <code class="mono" id="burn-tx">(to be posted)</code></li>
+          <li><span class="mono">Freeze Authority Revoke TX:</span> <code class="mono" id="revoke-tx">(to be posted)</code></li>
+        </ol>
+        <p class="notice">Never trust search links or DMs. Verify on multiple explorers.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container" style="display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap;">
+      <div>
+        © <span id="year"></span> Limited Edition. All rights reserved.
+        <span class="notice">• Not financial advice • Community token • DYOR</span>
+      </div>
+      <div style="display:flex; gap:10px;">
+        <a class="btn" href="https://twitter.com/" target="_blank" rel="noopener">X (Twitter)</a>
+        <a class="btn" href="#" target="_blank" rel="noopener">Docs</a>
+        <a class="btn" href="#" target="_blank" rel="noopener">Audit (optional)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // replace placeholders after deployment
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Toggle this to show banner when mint goes live
+    const live = true; // set to false before launch if needed
+    if (live) document.getElementById('live-banner').classList.remove('hidden');
+
+    function copyMint(id){
+      const el = document.getElementById(id);
+      const txt = el.textContent.trim();
+      navigator.clipboard.writeText(txt).then(()=>{
+        const btn = id === 'mint-address' ? document.getElementById('copy-mint') : document.getElementById('copy-mint-2');
+        btn.textContent = 'Copied';
+        setTimeout(()=> btn.textContent = 'Copy', 1600);
+      });
+    }
+    document.getElementById('copy-mint').addEventListener('click', ()=> copyMint('mint-address'));
+    document.getElementById('copy-mint-2').addEventListener('click', ()=> copyMint('mint-address-secondary'));
+
+    // Optional: set trade URLs once you have them
+    const JUP_URL = '#'; // e.g., https://jup.ag/swap/SOL-LE?inputMint=...&outputMint=...
+    const RAY_URL = '#'; // e.g., https://raydium.io/swap/?inputMint=...&outputMint=...
+    document.getElementById('btn-jup').href = JUP_URL;
+    document.getElementById('btn-ray').href = RAY_URL;
+  </script>
+</body>
+</html>
